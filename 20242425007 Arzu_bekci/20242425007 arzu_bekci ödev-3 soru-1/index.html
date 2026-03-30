@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Netflix Clone</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #141414;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        h2 {
+            margin-left: 20px;
+        }
+
+        .row {
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            overflow-x: auto;
+            padding-left: 20px;
+        }
+
+        .card {
+            min-width: 200px;
+            height: 120px;
+            margin-right: 10px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.1);
+        }
+
+        .title {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+    // VERİLER (Tür + Filmler)
+    const data = [
+        {
+            kategori: "Because you watched Gupi",
+            filmler: [
+                { ad: "IF", img: "https://via.placeholder.com/300x150?text=IF" },
+                { ad: "Migration", img: "https://via.placeholder.com/300x150?text=Migration" },
+                { ad: "Kapadokya", img: "https://via.placeholder.com/300x150?text=Kapadokya" }
+            ]
+        },
+        {
+            kategori: "Activating Hibernation Mode",
+            filmler: [
+                { ad: "Jaadugar", img: "https://via.placeholder.com/300x150?text=Jaadugar" },
+                { ad: "Blacklist", img: "https://via.placeholder.com/300x150?text=Blacklist" },
+                { ad: "Peaky Blinders", img: "https://via.placeholder.com/300x150?text=Peaky" }
+            ]
+        },
+        {
+            kategori: "30-Minute Laughs",
+            filmler: [
+                { ad: "Old Dog", img: "https://via.placeholder.com/300x150?text=Old+Dog" },
+                { ad: "Mo", img: "https://via.placeholder.com/300x150?text=Mo" },
+                { ad: "Young Sheldon", img: "https://via.placeholder.com/300x150?text=Young+Sheldon" }
+            ]
+        },
+        {
+            kategori: "Only on Netflix",
+            filmler: [
+                { ad: "House of Guinness", img: "https://via.placeholder.com/300x150?text=Guinness" },
+                { ad: "Chupa", img: "https://via.placeholder.com/300x150?text=Chupa" },
+                { ad: "The Residence", img: "https://via.placeholder.com/300x150?text=Residence" }
+            ]
+        }
+    ];
+
+    const app = document.getElementById("app");
+
+    // DIŞ DÖNGÜ (kategoriler)
+    for (let i = 0; i < data.length; i++) {
+
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const title = document.createElement("h2");
+        title.textContent = data[i].kategori;
+
+        const cardsDiv = document.createElement("div");
+        cardsDiv.className = "cards";
+
+        // İÇ DÖNGÜ (filmler)
+        for (let j = 0; j < data[i].filmler.length; j++) {
+
+            const film = data[i].filmler[j];
+
+            const card = document.createElement("div");
+            card.className = "card";
+            card.style.backgroundImage = `url(${film.img})`;
+
+            const text = document.createElement("div");
+            text.className = "title";
+            text.textContent = film.ad;
+
+            card.appendChild(text);
+            cardsDiv.appendChild(card);
+        }
+
+        row.appendChild(title);
+        row.appendChild(cardsDiv);
+        app.appendChild(row);
+    }
+
+</script>
+
+</body>
+</html>

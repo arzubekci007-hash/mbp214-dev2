@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Uygulaması - Soru 1</title>
+</head>
+<body>
+
+    <script>
+        /************************************************************
+         * ÖDEV - SORU 1: ATM SİMÜLASYONU
+         * * Bu program; bakiye görüntüleme, para çekme ve para yatırma
+         * işlemlerini switch-case ve if-else yapılarını kullanarak yapar.
+         ************************************************************/
+
+        // 1. ADIM: Başlangıç bakiyesini tanımlıyoruz.
+        let bakiye = 1000;
+
+        // 2. ADIM: Kullanıcıdan yapılacak işlemi seçmesini istiyoruz.
+        let islemKodu = prompt(
+            "Lütfen yapmak istediğiniz işlemin kodunu giriniz:\n" +
+            "1 - Bakiye Görüntüleme\n" +
+            "2 - Para Çekme\n" +
+            "3 - Para Yatırma"
+        );
+
+        // 3. ADIM: Girilen işlem koduna göre switch-case yapısını başlatıyoruz.
+        switch (islemKodu) {
+            
+            case "1": // Bakiye Görüntüleme
+                alert("Güncel bakiyeniz: " + bakiye + " TL");
+                break;
+
+            case "2": // Para Çekme İşlemi
+                let cekilecekTutar = Number(prompt("Çekmek istediğiniz tutarı giriniz:"));
+
+                // Mantıksal Kontrol: Çekilecek tutar bakiyeden büyük mü?
+                if (cekilecekTutar > bakiye) {
+                    alert("Hata: Yetersiz bakiye!");
+                } 
+                else if (cekilecekTutar <= 0) {
+                    alert("Hata: Lütfen 0'dan büyük bir tutar giriniz.");
+                } 
+                else {
+                    // İşlem başarılı: Bakiyeden düş ve yeni bakiyeyi göster.
+                    bakiye = bakiye - cekilecekTutar;
+                    alert("İşlem Başarılı. Kalan bakiyeniz: " + bakiye + " TL");
+                }
+                break;
+
+            case "3": // Para Yatırma İşlemi
+                let yatirilacakTutar = Number(prompt("Yatırmak istediğiniz tutarı giriniz:"));
+
+                // Mantıksal Kontrol: Yatırılan tutar geçerli mi?
+                if (yatirilacakTutar > 0) {
+                    // İşlem başarılı: Bakiyeye ekle ve yeni bakiyeyi göster.
+                    bakiye = bakiye + yatirilacakTutar;
+                    alert("Para yatırıldı. Yeni bakiyeniz: " + bakiye + " TL");
+                } else {
+                    alert("Hata: Geçersiz tutar girdiniz.");
+                }
+                break;
+
+            default: // Geçersiz İşlem Kodu Durumu
+                alert("Geçersiz işlem kodu seçtiniz. Lütfen 1, 2 veya 3 giriniz.");
+                break;
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Alışveriş Sepeti</title>
+</head>
+<body>
+
+<script>
+    // Sepet toplamını saklayacak değişken
+    let sepetToplami = 0;
+
+    // Kullanıcıdan toplam ürün sayısını al
+    let urunSayisi = Number(prompt("Toplam kaç farklı ürün eklemek istiyorsunuz?"));
+
+    // Döngü ile ürünleri al
+    for (let i = 1; i <= urunSayisi; i++) {
+
+        // Ürün adı al
+        let urunAdi = prompt(i + ". ürünün adını giriniz:");
+
+        // Ürün fiyatı al ve kontrol et
+        let fiyat;
+        do {
+            fiyat = parseFloat(prompt(urunAdi + " ürününün fiyatını giriniz (0'dan büyük olmalı):"));
+            if (fiyat < 0 || isNaN(fiyat)) {
+                alert("Geçerli bir fiyat giriniz!");
+            }
+        } while (fiyat < 0 || isNaN(fiyat));
+
+        // Ürün adedi al ve kontrol et
+        let adet;
+        do {
+            adet = Number(prompt(urunAdi + " ürününden kaç adet alacaksınız? (1 veya daha fazla):"));
+            if (adet < 1 || isNaN(adet)) {
+                alert("Geçerli bir adet giriniz!");
+            }
+        } while (adet < 1 || isNaN(adet));
+
+        // Ürün toplamını hesapla
+        let urunToplam = fiyat * adet;
+
+        // Sepete ekle
+        sepetToplami += urunToplam;
+
+        // Ürün bazlı yazdır
+        document.write(`<p>Fiyatı ${fiyat} TL olan ${urunAdi}’den ${adet} adet alındı.<br>Toplam bedel: ${urunToplam} TL</p>`);
+    }
+
+    // Sepet toplamını yazdır
+    document.write(`<hr><p>Sepet toplamı: ${sepetToplami} TL</p>`);
+
+    // İndirim kontrolü
+    let indirimOrani = 0;
+
+    if (sepetToplami >= 1000) {
+        indirimOrani = 0.10; // %10 indirim
+    } else if (sepetToplami >= 500) {
+        indirimOrani = 0.05; // %5 indirim
+    }
+
+    let indirimliTutar = sepetToplami * (1 - indirimOrani);
+
+    // İndirimli sepet toplamını yazdır
+    if (indirimOrani > 0) {
+        document.write(`<p>Uygulanan indirim: %${indirimOrani * 100}</p>`);
+        document.write(`<p>İndirimli sepet toplamı: ${indirimliTutar} TL</p>`);
+    } else {
+        document.write(`<p>İndirim uygulanmadı.</p>`);
+    }
+
+</script>
+
+</body>
+</html>
